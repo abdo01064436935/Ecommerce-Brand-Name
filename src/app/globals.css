@@ -1,0 +1,401 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); */
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+.icons {
+  width: 200px;
+
+  height: 20.01px;
+}
+
+.maincolor1 {
+  background-color: rgba(217, 217, 217, 1);
+}
+.maincolorFont {
+  color: rgba(85, 85, 85, 1);
+}
+
+.search {
+  border: 1px;
+  width: 144px;
+  height: 48;
+}
+
+.fw-normal {
+  font-size: 15px;
+}
+.active {
+  background-color: #ffffff;
+
+  border-radius: 40px;
+  display: block;
+}
+
+a {
+  text-decoration: none !important;
+  color: black !important;
+}
+
+.nav2 {
+  background-color: rgba(217, 217, 217, 1);
+}
+
+.bigDiv:hover {
+  transition: 1s all;
+  transform: scale(1.1);
+}
+
+.carousel-item img {
+  max-height: 200px;
+  object-fit: cover;
+  margin: 0 5px;
+}
+.carousel-item .col {
+  flex: 1 1 0;
+}
+
+.carousel-item img {
+  max-height: 200px;
+  object-fit: cover;
+  margin: 0 5px;
+  transition: transform 0.3s ease;
+  border-radius: 10px;
+}
+
+.tilt-left {
+  transform: rotate(-10deg);
+}
+
+.tilt-slight-left {
+  transform: rotate(-5deg);
+}
+
+.center-img {
+  transform: rotate(0deg);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.tilt-slight-right {
+  transform: rotate(5deg);
+}
+
+.tilt-right {
+  transform: rotate(10deg);
+}
+
+/* Optional hover effect */
+.carousel-item img:hover {
+  transform: scale(1.05) rotate(0deg);
+  z-index: 2;
+}
+
+.btnMore {
+  width: 252px;
+  height: 48px;
+
+  border-radius: 50px;
+  border: none;
+  color: rgba(217, 217, 217, 1);
+  background-color: rgba(85, 85, 85, 1);
+}
+
+.card-wrapper {
+  flex: 1;
+  margin: 0 5px;
+  transition: transform 0.3s ease;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.zoom-on-hover:hover {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #888;
+}
+
+.carousel-indicators .active {
+  background-color: #333;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+@media (max-width: 768px) {
+  .card-img {
+    height: 150px;
+  }
+}
+
+.card-img {
+  background-position: center;
+  background-size: cover;
+  width: 100%;
+}
+
+.card-wrapper {
+  flex: 1;
+  margin: 0 5px;
+  transition: transform 0.3s ease;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.tilt-left {
+  transform: rotate(-8deg);
+}
+
+.tilt-slight-left {
+  transform: rotate(-4deg);
+}
+
+.no-tilt {
+  transform: rotate(0deg);
+  z-index: 1;
+}
+
+.tilt-slight-right {
+  transform: rotate(4deg);
+}
+
+.tilt-right {
+  transform: rotate(8deg);
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #888;
+}
+
+.carousel-indicators .active {
+  background-color: #333;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+@media (max-width: 768px) {
+  .card-img {
+    height: 150px;
+  }
+}
+
+.carousel-box {
+  flex: 1;
+  margin: 0 5px;
+  transition: transform 0.3s ease;
+}
+
+.image-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.hover-zoom:hover {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #888;
+}
+
+.carousel-indicators .active {
+  background-color: #333;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+@media (max-width: 768px) {
+  .carousel-image {
+    height: 150px;
+  }
+}
+
+.btnShop {
+  width: 252px;
+  height: 48px;
+  border-radius: 50px;
+  border: none;
+  color: rgba(217, 217, 217, 1);
+  background-color: rgba(85, 85, 85, 1);
+}
+
+
+.pSize{
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.pSizetitle{
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#Image{
+  background-position: center;
+  background-position: center;
+}
+
+.your{
+  font-family: "Inter";
+  line-height: 27.1px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+       .btn-outline-secondary {
+          border-radius: 30px;
+        
+        }
+        .dropdown-item:hover {
+          background-color: #f0f0f0;
+        }
+
+     
+
+
+       .orand::after {
+        display: block;
+        content: "";
+        height: 1px;
+        width: 120px;
+        background-color: #333;
+        list-style: armenian ;
+          margin-left: 10px;
+           margin-bottom: 10px;
+       
+
+       }
+
+         .orand::before {
+        margin-right: 10px;
+        margin-bottom: 10px;
+        content: "";
+        height: 1px;
+        width: 120px;
+        background-color: #333;
+        list-style: armenian ;
+
+       }
+
+       .colorGray{
+        color: rgba(153, 161, 157, 1);
+       }
+
+/* start popular product page */
+
+       .popicon{
+        top: 5%;
+        right: 5%;
+        color: rgba(153, 161, 157, 1);
+        
+       }
+
+
+
+       /* end popular product page */
+
+
+       /* start product page */
+     .IMG{
+      background-position: center;
+      background-size: cover;
+      width: 100%;
+      height: 100%;
+     }
+
+     .image1{
+      
+      background-color: blue;
+      height: 100px;
+     }
+
+     .iconStar{
+      color: gray;
+     }
+
+
+     .iconStarProduct{
+      top: 15%;
+      right: 5%;
+     }
+
+     .PrductP{
+      font-size: 10px;
+     }
+
+       /* end product page */
+
+
+       
