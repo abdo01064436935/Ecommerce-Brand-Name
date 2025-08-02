@@ -1,5 +1,6 @@
 import React from 'react'
 import styles from './Footer.module.css'
+import lodo from "./../../assets/Vector.jpg"
 
 export default function Footer() {
   return (
@@ -38,7 +39,7 @@ export default function Footer() {
             <div className="col-md-2 ">
                 
                   <div className="d-flex justify-content-center align-items-center flex-column">
-                      <img  src="" alt="" className="rounded-circle  " />
+                      <img  src={lodo} alt="" className="rounded-circle  " />
                       <h4 className="pSizetitle fs-5">BRAND NAME</h4>
                       <p className="your colorGray">YOUR SLGAN HERE</p>
                   </div>

@@ -7,7 +7,7 @@ import frame from "./../../assets/Frame 1000004228.png"
 export default function Login() {
   return (
     <>
-           {/* <div className=" ">
+           <div className=" ">
         <div className="row ">
           <div className="col-md-6 ">
             <img
@@ -56,7 +56,7 @@ export default function Login() {
           </div>
         </div>
       
-      </div> */}
+      </div>
 
 
       

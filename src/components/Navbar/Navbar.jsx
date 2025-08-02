@@ -8,7 +8,14 @@ import { TbWorld } from 'react-icons/tb'
 import { IoPerson } from 'react-icons/io5'
 import logo from "./../../assets/Vector.jpg"
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import i18next from 'i18next'
 export default function Navbar() {
+
+  const { t } = useTranslation();
+
+
+
   return (
     <>
          <nav className="navbar  navbar-expand-lg bg-whit maincolorFont  d-flex py-4 ">
@@ -19,7 +26,7 @@ export default function Navbar() {
             </div>
 
             <Link className="navbar-brand fw-bolder maincolorFont" href="#">
-              BRAND GAME
+              {t("brand")}
               <p className="fw-normal colorGray ">YOUR RSLGAN HERE</p>
             </Link>
           </div>
@@ -36,16 +43,36 @@ export default function Navbar() {
             </button>
           </form>
           <div className="icons  my-3 me-5  d-flex justify-content-between align-align-items-center fs-4">
-            <Link href="">
+            <Link to="myCart">
                   <i>
               <AiFillShopping  />
             </i></Link>
-           <Link href=""> <i>
+           <Link to="myWishlist"> <i>
               <FaHeart />
             </i></Link>
-           <Link href=""> <i>
-              <TbWorld />
-            </i></Link>
+          <div className=" mt-4 d-flex justify-content-center align-items-center">
+          {/* Person Icon Dropdown */}
+          <div className="dropdown">
+            <button
+              className="btn btn-outline-black dropdown-toggle d-flex align-items-center"
+              type="button"
+              id="userDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i className=" me-2">  <TbWorld /> </i>
+              
+            </button>
+            <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <button onClick={()=>{
+                i18next.changeLanguage("en")
+            }}>  <li className="dropdown-item">English</li></button>
+              <button onClick={()=>{
+                i18next.changeLanguage("ar")
+              }}> <li className="dropdown-item">Arabic</li></button>
+            </ul>
+          </div>
+        </div>
          
       <div className=" ">
         <div className="d-flex justify-content-center align-items-center">
@@ -158,6 +185,11 @@ export default function Navbar() {
               <li className="nav-item px-4">
                 <a className="" href="/offers">
                   Offers
+                </a>
+              </li>
+              <li className="nav-item px-4">
+                <a className="" href="/offers">
+                  Store Order
                 </a>
               </li>
               <li className="nav-item px-4">

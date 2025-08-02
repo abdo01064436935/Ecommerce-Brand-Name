@@ -4,6 +4,7 @@ import frame from "./../../assets/Frame 1000004228.png"
 import { IoHeartSharp } from 'react-icons/io5'
 import { IoIosStar } from 'react-icons/io'
 import { FaArrowRight, FaCaretUp, FaSortDown } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 
 
 export default function Product() {
@@ -42,7 +43,7 @@ export default function Product() {
 
 
     // This will come from server - fake value for now
-  const serverRating = 2.5;
+  const serverRating = 4.5;
   const totalReviews = 127;
 
   // Function to render stars based on rating
@@ -173,9 +174,8 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
               <option selected>XS</option>
               <option value="S">S</option>
               <option value="M">M</option>
-              <option value="L">L</option>
-              <option value="XL">L</option>
-              <option value="XXL">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
             </select>
           </div>
           <div className="col-6">
@@ -526,9 +526,18 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
             <div className="row">
               <div className="col-md-6">
                 <h5>User 1</h5>
-                <p className="text-muted">Customer reviews would go here...</p>
+                <p className="text-muted">Lorem ipsum dolor sit amet consectetur. Laoreet nunc est ultrices nullam amet interdum ultrices dolor. Augue integer malesuada sagittis tellus cras tellus morbi ut nec. Ultricies diam nisi vel amet volutpat at urna turpis suscipit. Et volutpat eget arcu risus nascetur amet ut.</p>
+                <h5>User 2</h5>
+                <p className="text-muted">Lorem ipsum dolor sit amet consectetur. Laoreet nunc est ultrices nullam amet interdum ultrices dolor. Augue integer malesuada sagittis tellus cras tellus morbi ut nec. Ultricies diam nisi vel amet volutpat at urna turpis suscipit. Et volutpat eget arcu risus nascetur amet ut.</p>
+                <h5>User 3</h5>
+                <p className="text-muted">Lorem ipsum dolor sit amet consectetur. Laoreet nunc est ultrices nullam amet interdum ultrices dolor. Augue integer malesuada sagittis tellus cras tellus morbi ut nec. Ultricies diam nisi vel amet volutpat at urna turpis suscipit. Et volutpat eget arcu risus nascetur amet ut.</p>
               </div>
-              <div className="col-md-6">
+              <div className="col-md-3">
+                <div className="tab-image-placeholder">
+                  <div className="tab-image-icon" />
+                </div>
+              </div>
+                <div className="col-md-3">
                 <div className="tab-image-placeholder">
                   <div className="tab-image-icon" />
                 </div>
@@ -542,9 +551,9 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
     <div className="related-products my-5 text-center ">
       <div className="section-header">
         <h2 className="section-title">Related Products</h2>
-        <a href="#" className="more-link">
-          More <i className="mx-2"><FaArrowRight /></i> <i className="bi bi-arrow-right ms-1" />
-        </a>
+        <Link to="relatedProduct" className="more-link">
+          More <i className="mx-2"><FaArrowRight /></i> <i className="bi bi-arrow-right ms-1"></i>
+        </Link>
       </div>
       <div className="row g-3 d-flex justify-content-center align-items-center">
         <div className="col-6 col-md-4 col-lg-2">
