@@ -1,7 +1,11 @@
 import React, { useState } from 'react'
 import styles from './MyOrdar.module.css'
+import { useTranslation } from 'react-i18next';
 
 export default function MyOrdar() {
+
+      const { t } = useTranslation();
+  
 
   
 
@@ -85,7 +89,7 @@ export default function MyOrdar() {
           <div className="mb-4">
             <h4 className="text-dark">
               <i className="fas fa-shopping-cart me-2"></i>
-              My Orders
+              {t("myOrders")}
             </h4>
           </div>
 
@@ -99,28 +103,28 @@ export default function MyOrdar() {
                     <thead className="bg-light">
                       <tr>
                         <th className="px-4 py-3 text-muted small">
-                          no. <i className="fas fa-sort ms-1"></i>
+                          {t("no")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Order Number <i className="fas fa-sort ms-1"></i>
+                          {t("orderNumber")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Date <i className="fas fa-sort ms-1"></i>
+                          {t("date")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Items count <i className="fas fa-sort ms-1"></i>
+                          {t("itemsCount")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Invoice Value <i className="fas fa-sort ms-1"></i>
+                          {t("invoiceValue")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Delivery System <i className="fas fa-sort ms-1"></i>
+                          {t("deliverySystem")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Delivery Cost <i className="fas fa-sort ms-1"></i>
+                          {t("deliveryCost")} <i className="fas fa-sort ms-1"></i>
                         </th>
                         <th className="px-4 py-3 text-muted small">
-                          Track Order <i className="fas fa-sort ms-1"></i>
+                          {t("trackOrder")} <i className="fas fa-sort ms-1"></i>
                         </th>
                       </tr>
                     </thead>
@@ -156,27 +160,27 @@ export default function MyOrdar() {
                     <div className="card-body">
                       <div className="row g-2">
                         <div className="col-6">
-                          <small className="text-muted">Order #</small>
+                          <small className="text-muted">{t("myOrders")}</small>
                           <div className="fw-bold">{order.orderNumber}</div>
                         </div>
                         <div className="col-6">
-                          <small className="text-muted">Date</small>
+                          <small className="text-muted">{t("date")}</small>
                           <div>{order.date}</div>
                         </div>
                         <div className="col-6">
-                          <small className="text-muted">Items</small>
-                          <div>{order.itemsCount} items</div>
+                          <small className="text-muted">{t("itemss")}</small>
+                          <div>{order.itemsCount} {t("itemss")}</div>
                         </div>
                         <div className="col-6">
-                          <small className="text-muted">Total</small>
+                          <small className="text-muted">{t("total")}</small>
                           <div className="fw-bold">{order.invoiceValue}</div>
                         </div>
                         <div className="col-6">
-                          <small className="text-muted">Delivery</small>
+                          <small className="text-muted">{t("delivery")}</small>
                           <div>{order.deliverySystem}</div>
                         </div>
                         <div className="col-6">
-                          <small className="text-muted">Delivery Cost</small>
+                          <small className="text-muted">{t("delivery")}</small>
                           <div>{order.deliveryCost}</div>
                         </div>
                         <div className="col-12 mt-3">
@@ -238,15 +242,7 @@ export default function MyOrdar() {
         </div>
       </div>
       
-      {/* Bootstrap CSS and Font Awesome */}
-      <link 
-        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" 
-        rel="stylesheet" 
-      />
-      <link 
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
-        rel="stylesheet" 
-      />
+
     </div>
       
     </>

@@ -27,7 +27,7 @@ export default function Navbar() {
 
             <Link className="navbar-brand fw-bolder maincolorFont" href="#">
               {t("brand")}
-              <p className="fw-normal colorGray ">YOUR RSLGAN HERE</p>
+              <p className="fw-normal colorGray ">{t("YOUR RSLGAN HERE")}</p>
             </Link>
           </div>
 
@@ -39,18 +39,18 @@ export default function Navbar() {
               aria-label="Search"
             />
             <button className="search rounded-4" type="submit">
-              Search
+              {t("search")}
             </button>
           </form>
-          <div className="icons  my-3 me-5  d-flex justify-content-between align-align-items-center fs-4">
+          <div className="icons  my-3 me-5  d-flex justify-content-between align-align-items-center fs-3">
             <Link to="myCart">
                   <i>
-              <AiFillShopping  />
+              <AiFillShopping className="me-4" />
             </i></Link>
-           <Link to="myWishlist"> <i>
+           <Link to="myWishlist" className="me-2  "> <i>
               <FaHeart />
             </i></Link>
-          <div className=" mt-4 d-flex justify-content-center align-items-center">
+          <div className=" mt-3  d-flex justify-content-center align-items-center">
           {/* Person Icon Dropdown */}
           <div className="dropdown">
             <button
@@ -60,22 +60,22 @@ export default function Navbar() {
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
-              <i className=" me-2">  <TbWorld /> </i>
+              <i className="fs-4 pt-2">  <TbWorld /> </i>
               
             </button>
             <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-            <button onClick={()=>{
+            <Link onClick={()=>{
                 i18next.changeLanguage("en")
-            }}>  <li className="dropdown-item">English</li></button>
-              <button onClick={()=>{
+            }}>  <li className="dropdown-item">{t("English")}</li></Link>
+              <Link onClick={()=>{
                 i18next.changeLanguage("ar")
-              }}> <li className="dropdown-item">Arabic</li></button>
+              }}> <li className="dropdown-item">{}{t("Arabic")}</li></Link>
             </ul>
           </div>
         </div>
          
       <div className=" ">
-        <div className="d-flex justify-content-center align-items-center">
+        <div className="d-flex   justify-content-center align-items-center">
           {/* Person Icon Dropdown */}
           <div className="dropdown">
             <button
@@ -85,12 +85,12 @@ export default function Navbar() {
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
-              <i className=" me-2">  <IoPerson /> </i>
+              <i className="fs-4 ">  <IoPerson /> </i>
               
             </button>
             <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-            <Link to="login">  <li className="dropdown-item">Login</li></Link>
-              <Link to="register"> <li className="dropdown-item">Register</li></Link>
+            <Link to="login">  <li className="dropdown-item">{}{t("Login")}</li></Link>
+              <Link to="register"> <li className="dropdown-item">{t("Register")}</li></Link>
             </ul>
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function Navbar() {
             <ul className="navbar-nav ">
               <li className="nav-item px-5">
                 <a className="" href="/" aria-current="page" >
-                  Home
+                  {t("Home")}
                 </a>
               </li>
               
@@ -132,74 +132,78 @@ export default function Navbar() {
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
-                  Catigories
+                  {t("Categories")}
                 </a>
                 <ul className="dropdown-menu ">
                   <li>
                     <a className="dropdown-item" href="#">
-                      category1
+                      {t("category1")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category2
+                      {t("category2")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category3
+                      {t("category3")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category4
+                      {t("category4")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category5
+                      {t("category5")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category6
+                      {t("category6")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category7
+                      {t("category7")}
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      category8
+                    </a>
+                  </li>
+                 
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      {t("category8")}
                     </a>
                   </li>
                 </ul>
               </li>
               <li className="nav-item px-4">
                 <a className="" href="/myOrder">
-                  My Ordar
+                  {t("My Orders")}                </a>
+              </li>
+              <li className="nav-item px-4">
+                <a className="" href="/offers">
+                  {t("Offers")}
                 </a>
               </li>
               <li className="nav-item px-4">
                 <a className="" href="/offers">
-                  Offers
-                </a>
-              </li>
-              <li className="nav-item px-4">
-                <a className="" href="/offers">
-                  Store Order
+                  {t("Store Orders")}
                 </a>
               </li>
               <li className="nav-item px-4">
                 <a className="" href="/aboutUs">
-                  About Us
+                  {t("About Us")}
                 </a>
               </li>
               <li className="nav-item px-4">
                 <a className="" href="/contactUs">
-                  Contact Us
+                  {t("Contact Us")}
                 </a>
               </li>
             </ul>

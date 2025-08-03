@@ -3,8 +3,12 @@ import styles from './MyCart.module.css'
 import frame from "./../../assets/Frame 1000004228.png"
 import { Link } from 'react-router-dom';
 import { AiFillShopping } from 'react-icons/ai';
+import { useTranslation } from 'react-i18next';
 
 export default function MyCart() {
+
+    const { t } = useTranslation();
+  
 
  
   const [cartItems, setCartItems] = useState([
@@ -32,14 +36,14 @@ export default function MyCart() {
           <div className="card shadow-sm">
             <div className="card-header bg-light">
               <h5 className="mb-0">
-                <i className="fs-3 me-2">              <AiFillShopping  /></i>
-                My Cart ({cartItems.length} Items)
+                <i className="fs-3 me-2"><AiFillShopping /></i>
+                {t("cartTitle")} ({cartItems.length} {t("items")})
               </h5>
             </div>
             <div className="card-body p-4">
               {cartItems.length === 0 ? (
                 <div className="text-center py-5">
-                  <p className="text-muted">Your cart is empty</p>
+                  <p className="text-muted">{t("emptyCart")}</p>
                 </div>
               ) : (
                 <>
@@ -72,7 +76,7 @@ export default function MyCart() {
                               }}
                             >
                               <i className="fas fa-trash me-1"></i>
-                              Remove
+                              {t("remove")}
                             </button>
                           </div>
                           
@@ -88,7 +92,7 @@ export default function MyCart() {
                     <div className="col-12">
                       <div className="d-grid gap-2 col-md-6 mx-auto">
                         <button className="btn btn-secondary btn-lg py-3">
-                          CHECK OUT
+                          {t("checkOut")}
                         </button>
                       </div>
                     </div>

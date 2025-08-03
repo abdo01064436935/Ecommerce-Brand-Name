@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
 import styles from './ContactUs.module.css'
 import { RiContactsLine } from 'react-icons/ri';
+import { useTranslation } from 'react-i18next';
 
 export default function ContactUs() {
+      const { t } = useTranslation();
+  
 
 
   const [formData, setFormData] = useState({
@@ -87,13 +90,13 @@ export default function ContactUs() {
                 {/* Contact Us Header */}
                 <div className="d-flex align-items-center mb-4">
                  <i className="fs-2"><RiContactsLine /></i>
-                  <h4 className="mb-0 ms-2 fw-bold text-dark">Contact Us</h4>
+                  <h4 className="mb-0 ms-2 fw-bold text-dark">{t("contactUs")}</h4>
                 </div>
 
                 {/* Contact Form */}
                 <div>
                   <div className="mb-3">
-                    <label htmlFor="name" className="form-label text-muted">Name</label>
+                    <label htmlFor="name" className="form-label text-muted">{t("name")}</label>
                     <input
                       type="text"
                       className="form-control form-control-lg border-0 bg-light"
@@ -107,7 +110,7 @@ export default function ContactUs() {
                   </div>
 
                   <div className="mb-3">
-                    <label htmlFor="email" className="form-label text-muted">E-mail</label>
+                    <label htmlFor="email" className="form-label text-muted">{t("email")}</label>
                     <input
                       type="email"
                       className="form-control form-control-lg border-0 bg-light"
@@ -121,7 +124,7 @@ export default function ContactUs() {
                   </div>
 
                   <div className="mb-4">
-                    <label htmlFor="message" className="form-label text-muted">Message</label>
+                    <label htmlFor="message" className="form-label text-muted">{t("message")}</label>
                     <textarea
                       className="form-control border-0 bg-light"
                       id="message"
@@ -150,10 +153,10 @@ export default function ContactUs() {
                       {isSubmitting ? (
                         <>
                           <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                          Sending...
+                         {t("sending")}
                         </>
                       ) : (
-                        'Send'
+                        `${t("send")}`
                       )}
                     </button>
                   </div>

@@ -4,8 +4,12 @@ import { IoIosCheckmarkCircleOutline } from 'react-icons/io';
 import { GrLocation } from 'react-icons/gr';
 import { LiaTruckMovingSolid } from 'react-icons/lia';
 import { GoCreditCard } from 'react-icons/go';
+import { useTranslation } from 'react-i18next';
 
 export default function OrderConfirmation() {
+
+            const { t } = useTranslation();
+  
 
 
   const [selectedAddress, setSelectedAddress] = useState('address1');
@@ -34,7 +38,7 @@ export default function OrderConfirmation() {
                 <div className="d-flex align-items-center mb-4">
                   <i className="fs-5 mx-2"><IoIosCheckmarkCircleOutline /></i>
 
-                  <h4 className="mb-0 fw-bold">Order Confirmation</h4>
+                  <h4 className="mb-0 fw-bold">{t("orderConfirmation")}</h4>
                 </div>
 
                 {/* Order Items */}
@@ -50,7 +54,7 @@ export default function OrderConfirmation() {
                           </div>
                          <div>
                            <h6 className="fw-semibold mb-1">{item.name}</h6>
-                          <p className="text-muted small mb-1">Quantity: {item.quantity}</p>
+                          <p className="text-muted small mb-1">{t("quantity")}: {item.quantity}</p>
                           <p className="fw-bold text-primary mb-0">{item.price}</p>
                          </div>
                         </div>
@@ -63,17 +67,17 @@ export default function OrderConfirmation() {
                 <div className=" g-5 mb-4 d-flex flex-column justify-content-center align-items-center">
                   <div className="col-12 col-md-6 ">
                     <div className="mb-4 d-flex justify-content-between">
-                      <label className="form-label text-muted">Name</label>
+                      <label className="form-label text-muted">{t("namee")}</label>
                       <div className="fw-semibold border border-gray w-75 text-center rounded-4 text-muted  ">USER NAME</div>
                     </div>
                     <div className="mb-4 d-flex justify-content-between">
-                      <label className="form-label text-muted">Phone Number</label>
+                      <label className="form-label text-muted">{t("phoneNumber")}</label>
                       <div className="fw-semibold border border-gray w-75 text-center rounded-4 text-muted fw-normal ">01234567890</div>
                     </div>
                   </div>
                   <div className="col-12 col-md-6">
                     <div className="mb-4 d-flex justify-content-between">
-                      <label className="form-label text-muted">Mobile Number</label>
+                      <label className="form-label text-muted">{t("mobileNumber")}</label>
                       <div className="fw-semibold border border-gray w-75 text-center rounded-4 text-muted fw-normal ">01234567890</div>
                     </div>
                     <div className="mb-4 d-flex justify-content-between">
@@ -81,7 +85,7 @@ export default function OrderConfirmation() {
                       <div className="fw-semibold border border-gray w-75 text-center rounded-4 text-muted fw-normal">BrandName2024</div>
                     </div>
                     <div className="mb-4 d-flex justify-content-between">
-                      <label className="form-label text-muted">Promo Code</label>
+                      <label className="form-label text-muted">{("promoCode")}</label>
                       <div className="fw-semibold border border-gray w-75 text-center rounded-4 text-muted fw-normal">BrandName2024</div>
                     </div>
                   
@@ -93,7 +97,7 @@ export default function OrderConfirmation() {
                   <div className="col-12">
                     <div className="border-top pt-3">
                       <div className="d-flex justify-content-between mb-2">
-                        <span className="text-muted">Subtotal (3 items)</span>
+                        <span className="text-muted">{t("subtotal")} (3 {t("itemsss")})</span>
                         <span className="fw-semibold">1350.00 LE</span>
                       </div>
                       <div className="d-flex justify-content-between mb-3">

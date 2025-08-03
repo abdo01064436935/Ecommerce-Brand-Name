@@ -40,16 +40,16 @@ i18n
     detection:{
       order: ['cookie','htmlTag', 'localStorage', 'sessionStorage', 'navigator', 'path', 'subdomain'],
       caches:["cookie"],
-      backend:{
+      
+    },
+    backend:{
         loadPath: '/locale/{{lng}}/translation.json',
       }
-    }
 
   });
 
 function App() {
 
-    const { t } = useTranslation();
     
   
 
@@ -92,7 +92,6 @@ function App() {
 
 
     <>
-    <h1>{t("Welcome to React")}</h1>
     <RouterProvider router={routes}></RouterProvider>
     
     </>

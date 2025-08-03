@@ -4,14 +4,17 @@ import victorsvg from "./../../assets/Vector.svg"
 import frame from "./../../assets/Frame 1000004228.png"
 import { AiFillShopping } from 'react-icons/ai'
 import { FaHeart } from 'react-icons/fa'
+import { useTranslation } from 'react-i18next'
 
 
 export default function Category() {
+      const { t } = useTranslation();
+    
   return (
     <>
          <h2 className="p-5"><span><i className="fs-4 ">
       <img src={victorsvg} alt="" />
-      </i></span> Categories</h2>
+      </i></span> {t("categories")}</h2>
 
 
         <div className="container">
@@ -31,8 +34,8 @@ export default function Category() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productName")}</p>
+                      <p  className="text-center ">{t("price")}{t("currency")}</p>
                         
                     </div>
                 </div>
@@ -51,8 +54,8 @@ export default function Category() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productName")}</p>
+                      <p  className="text-center ">{t("price")}{t("currency")}</p>
                         
                     </div>
                 </div>
@@ -71,8 +74,8 @@ export default function Category() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productName")}</p>
+                      <p  className="text-center ">{t("price")}{t("currency")}</p>
                         
                     </div>
                 </div>
@@ -91,8 +94,8 @@ export default function Category() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productName")}</p>
+                      <p  className="text-center ">{t("price")}{t("currency")}</p>
                         
                     </div>
                 </div>
@@ -111,8 +114,8 @@ export default function Category() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productName")}</p>
+                      <p  className="text-center ">{t("price")}{t("currency")}</p>
                         
                     </div>
                 </div>
