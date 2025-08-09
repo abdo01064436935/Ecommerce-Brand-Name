@@ -2,10 +2,13 @@ import React, { useState } from 'react'
 import styles from './PersonalData.module.css'
 import frame from "./../../assets/Frame 1000004228.png"
 import { BsDatabaseFill } from 'react-icons/bs';
+import { useTranslation } from 'react-i18next';
 
 
 export default function PersonalData() {
 
+              const { t } = useTranslation();
+  
 
   const [profileImage, setProfileImage] = useState(null);
   const [formData, setFormData] = useState({
@@ -56,7 +59,7 @@ export default function PersonalData() {
                 {/* Personal Data Header */}
                 <div className="d-flex align-items-center mb-4">
                 <i className="fs-5"><BsDatabaseFill /></i>
-                  <h4 className="mb-0 ms fw-bold text-dark">Personal Data</h4>
+                  <h4 className="mb-0 ms fw-bold text-dark">{t("personalData")}</h4>
                 </div>
 
                 <div className="">
@@ -70,7 +73,7 @@ export default function PersonalData() {
                     <div className="row g-3">
                       
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">User Name</label>
+                        <label className="form-label text-muted">{t("userName")}</label>
                         <input
                           type="text"
                           className="form-control border-0 bg-light"
@@ -82,7 +85,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">Name</label>
+                        <label className="form-label text-muted">{t("nameee")}</label>
                         <input
                           type="text"
                           className="form-control border-0 bg-light"
@@ -94,7 +97,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">E-mail</label>
+                        <label className="form-label text-muted">{t("emaill")}</label>
                         <input
                           type="email"
                           className="form-control border-0 bg-light"
@@ -106,7 +109,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">National ID</label>
+                        <label className="form-label text-muted">{t("nationalId")}</label>
                         <input
                           type="text"
                           className="form-control border-0 bg-light"
@@ -118,7 +121,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">Phone Number</label>
+                        <label className="form-label text-muted">{t("phoneNumberr")}</label>
                         <input
                           type="tel"
                           className="form-control border-0 bg-light"
@@ -130,7 +133,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">Location</label>
+                        <label className="form-label text-muted">{t("location")}</label>
                         <input
                           type="text"
                           className="form-control border-0 bg-light"
@@ -142,7 +145,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">City</label>
+                        <label className="form-label text-muted">{t("city")}</label>
                         <input
                           type="text"
                           className="form-control border-0 bg-light"
@@ -154,7 +157,7 @@ export default function PersonalData() {
                       </div>
 
                       <div className="col-12 col-sm-6">
-                        <label className="form-label text-muted">Address</label>
+                        <label className="form-label text-muted">{t("address")}</label>
                         <input
                           type="text"
                           className="form-control border-0 bg-light"

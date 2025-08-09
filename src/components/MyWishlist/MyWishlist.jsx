@@ -35,7 +35,7 @@ export default function MyWishlist() {
                                           </div>
                                       </div>
                                       <p className="text-center py-2  m-0">{t("productNamee")}</p>
-                                    <p  className="text-center ">{t("pricee")} {t("currencyy")}</p>
+                                    <p  className="text-center ">{t("pricee")} </p>
                                       
                                   </div>
                               </div>
@@ -55,7 +55,7 @@ export default function MyWishlist() {
                                           </div>
                                       </div>
                                       <p className="text-center py-2  m-0">{t("productNamee")}</p>
-                                    <p  className="text-center ">{t("pricee")} {t("currencyy")}</p>
+                                    <p  className="text-center ">{t("pricee")} </p>
                                       
                                   </div>
                               </div>
@@ -75,7 +75,7 @@ export default function MyWishlist() {
                                           </div>
                                       </div>
                                       <p className="text-center py-2  m-0">{t("productNamee")}</p>
-                                    <p  className="text-center ">{t("pricee")} {t("currencyy")}</p>
+                                    <p  className="text-center ">{t("pricee")} </p>
                                       
                                   </div>
                               </div>
@@ -95,7 +95,7 @@ export default function MyWishlist() {
                                           </div>
                                       </div>
                                       <p className="text-center py-2  m-0">{t("productNamee")}</p>
-                                    <p  className="text-center ">{t("pricee")} {t("currencyy")}</p>
+                                    <p  className="text-center ">{t("pricee")} </p>
                                       
                                   </div>
                               </div>
@@ -115,7 +115,7 @@ export default function MyWishlist() {
                                           </div>
                                       </div>
                                       <p className="text-center py-2  m-0">{t("productNamee")}</p>
-                                    <p  className="text-center ">{t("pricee")} {t("currencyy")}</p>
+                                    <p  className="text-center ">{t("pricee")} </p>
                                       
                                   </div>
                               </div>

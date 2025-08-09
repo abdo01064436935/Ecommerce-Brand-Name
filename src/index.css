@@ -397,5 +397,242 @@ img{
 
        /* end product page */
 
+                .hover-zoom {
+            transition: transform 0.3s ease-in-out;
+          }
+          .hover-zoom:hover {
+            transform: scale(1.05);
+          }
+          .category-container {
+            overflow: hidden;
+          }
+          .category-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            transform: translateX(100%);
+          }
+          .category-slide {
+            min-width: 100%;
+            display: flex;
+            gap: 1rem;
+          }
+
+
+          /* Login */
+
+    
+          /* Extra Large Screens (1400px and up) */
+          @media (min-width: 1400px) {
+            .col-lg-6:first-child .px-5 {
+              padding-left: 4rem !important;
+              padding-right: 4rem !important;
+            }
+            .col-lg-6:first-child h2 { font-size: 2.5rem !important; }
+            .col-lg-6:first-child h3 { font-size: 2.3rem !important; }
+            .col-lg-6:first-child h4 { font-size: 2.1rem !important; }
+            .col-lg-6:last-child h1 { font-size: 2.5rem !important; }
+            .col-lg-6:last-child .w-100 { max-width: 450px !important; }
+          }
+
+          /* Large Screens (1200px to 1399px) */
+          @media (min-width: 1200px) and (max-width: 1399.98px) {
+            .col-lg-6:first-child h2 { font-size: 2.2rem !important; }
+            .col-lg-6:first-child h3 { font-size: 2rem !important; }
+            .col-lg-6:first-child h4 { font-size: 1.8rem !important; }
+            .col-lg-6:last-child h1 { font-size: 2.2rem !important; }
+          }
+
+          /* Medium to Large Screens (992px to 1199px) */
+          @media (min-width: 992px) and (max-width: 1199.98px) {
+            .col-lg-6:first-child .px-5 {
+              padding-left: 3rem !important;
+              padding-right: 3rem !important;
+            }
+            .col-lg-6:first-child h2 { font-size: 1.8rem !important; }
+            .col-lg-6:first-child h3 { font-size: 1.6rem !important; }
+            .col-lg-6:first-child h4 { font-size: 1.4rem !important; }
+            .col-lg-6:last-child h1 { font-size: 1.8rem !important; }
+            .col-lg-6:last-child .w-100 { max-width: 350px !important; }
+          }
+
+          /* Medium Screens (768px to 991px) - Tablets */
+          @media (min-width: 768px) and (max-width: 991.98px) {
+            .row.h-100 {
+              flex-direction: column;
+            }
+            .col-lg-6:first-child {
+              min-height: 45vh;
+              padding: 2.5rem 2rem;
+            }
+            .col-lg-6:last-child {
+              min-height: 55vh;
+              padding: 2.5rem 2rem;
+            }
+            .col-lg-6:first-child h2 { font-size: 1.7rem !important; }
+            .col-lg-6:first-child h3 { font-size: 1.5rem !important; }
+            .col-lg-6:first-child h4 { font-size: 1.3rem !important; }
+            .col-lg-6:last-child h1 { font-size: 1.9rem !important; }
+            .col-lg-6:last-child .w-100 { max-width: 400px !important; }
+          }
+
+          /* Small Screens (576px to 767px) - Large Mobile/Small Tablets */
+          @media (min-width: 576px) and (max-width: 767.98px) {
+            .row.h-100 {
+              flex-direction: column;
+            }
+            .col-lg-6:first-child {
+              min-height: 40vh;
+              padding: 2rem 1.5rem;
+            }
+            .col-lg-6:last-child {
+              min-height: 60vh;
+              padding: 2rem 1.5rem;
+            }
+            .col-lg-6:first-child h2 { font-size: 1.6rem !important; }
+            .col-lg-6:first-child h3 { font-size: 1.4rem !important; }
+            .col-lg-6:first-child h4 { font-size: 1.2rem !important; }
+            .col-lg-6:last-child h1 { font-size: 1.7rem !important; }
+            .col-lg-6:last-child .w-100 { max-width: 350px !important; }
+            
+            /* Logo size adjustment */
+            .col-lg-6:first-child .bg-white.rounded-circle {
+              width: 70px !important;
+              height: 70px !important;
+            }
+            .col-lg-6:first-child .bg-white.rounded-circle svg {
+              width: 40px !important;
+              height: 40px !important;
+            }
+          }
+
+          /* Extra Small Screens (up to 575px) - Mobile Phones */
+          @media (max-width: 575.98px) {
+            .container-fluid {
+              padding: 0 !important;
+            }
+            .row.h-100 {
+              flex-direction: column;
+            }
+            .col-lg-6:first-child {
+              min-height: 35vh;
+              padding: 1.5rem 1rem;
+            }
+            .col-lg-6:last-child {
+              min-height: 65vh;
+              padding: 1.5rem 1rem;
+            }
+            .col-lg-6:first-child h2 { font-size: 1.4rem !important; }
+            .col-lg-6:first-child h3 { font-size: 1.3rem !important; }
+            .col-lg-6:first-child h4 { font-size: 1.2rem !important; }
+            .col-lg-6:last-child h1 { font-size: 1.6rem !important; }
+            .col-lg-6:last-child .w-100 { 
+              max-width: 100% !important;
+              padding: 0 0.5rem !important;
+            }
+            
+            /* Logo size adjustment for mobile */
+            .col-lg-6:first-child .bg-white.rounded-circle {
+              width: 60px !important;
+              height: 60px !important;
+            }
+            .col-lg-6:first-child .bg-white.rounded-circle svg {
+              width: 35px !important;
+              height: 35px !important;
+            }
+            
+            /* Form adjustments for mobile */
+            .form-control-lg {
+              padding: 10px 14px !important;
+              font-size: 0.9rem !important;
+            }
+            .btn-lg {
+              padding: 10px !important;
+              font-size: 0.9rem !important;
+            }
+            .form-check-label {
+              font-size: 0.85rem !important;
+            }
+            
+            /* Background circles adjustment */
+            .position-absolute:nth-of-type(1) {
+              width: 200px !important;
+              height: 200px !important;
+              bottom: -30px !important;
+              right: -30px !important;
+            }
+            .position-absolute:nth-of-type(2) {
+              width: 250px !important;
+              height: 250px !important;
+              bottom: -50px !important;
+              right: -50px !important;
+            }
+          }
+
+          /* Ultra-wide screens (1920px and up) */
+          @media (min-width: 1920px) {
+            .col-lg-6:first-child .px-5 {
+              padding-left: 6rem !important;
+              padding-right: 6rem !important;
+            }
+            .col-lg-6:first-child h2 { font-size: 3rem !important; }
+            .col-lg-6:first-child h3 { font-size: 2.8rem !important; }
+            .col-lg-6:first-child h4 { font-size: 2.6rem !important; }
+            .col-lg-6:last-child h1 { font-size: 3rem !important; }
+            .col-lg-6:last-child .w-100 { max-width: 500px !important; }
+          }
+
+          /* Form styling */
+          .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.25);
+            border-color: transparent;
+          }
+
+          .btn-dark:hover {
+            background-color: #495057;
+            border-color: #495057;
+            transform: translateY(-1px);
+            transition: all 0.2s ease;
+          }
+
+          .form-check-input:checked {
+            background-color: #495057;
+            border-color: #495057;
+          }
+
+          .form-check-input:focus {
+            box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.25);
+          }
+
+          /* Smooth transitions for all screen changes */
+          .col-lg-6:first-child h2,
+          .col-lg-6:first-child h3,
+          .col-lg-6:first-child h4,
+          .col-lg-6:last-child h1 {
+            transition: font-size 0.3s ease;
+          }
+
+          /* Landscape phone orientation */
+          @media (max-width: 767px) and (orientation: landscape) {
+            .col-lg-6:first-child {
+              min-height: 50vh;
+            }
+            .col-lg-6:last-child {
+              min-height: 50vh;
+            }
+          }
+        
+
+
+                    /* Login */
+
+
+
+
+
+
+
+
+   
+
 
        

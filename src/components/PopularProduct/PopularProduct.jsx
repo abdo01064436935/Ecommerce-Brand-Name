@@ -3,12 +3,18 @@ import styles from './PopularProduct.module.css'
 import { FaHandHoldingHeart, FaHeart } from 'react-icons/fa'
 import { AiFillShopping } from 'react-icons/ai'
 import frame from "./../../assets/Frame 1000004228.png"
+import { useTranslation } from 'react-i18next'
 
 
 export default function PopularProduct() {
+
+                    const { t } = useTranslation();
+
+
+
   return (
     <>
-       <h2 className="p-5"><span><i className="fs-4 "><FaHandHoldingHeart /></i></span> Popular Prouct</h2>
+       <h2 className="p-5"><span><i className="fs-4 "><FaHandHoldingHeart /></i></span> {t("popularProductss")}</h2>
 
 
         <div className="container">
@@ -28,8 +34,8 @@ export default function PopularProduct() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productNameeeee")}</p>
+                      <p  className="text-center ">{t("priceeeee")}</p>
                         
                     </div>
                 </div>
@@ -48,8 +54,8 @@ export default function PopularProduct() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productNameeeee")}</p>
+                      <p  className="text-center ">{t("priceeeee")}</p>
                         
                     </div>
                 </div>
@@ -68,8 +74,8 @@ export default function PopularProduct() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productNameeeee")}</p>
+                      <p  className="text-center ">{t("priceeeee")}</p>
                         
                     </div>
                 </div>
@@ -88,8 +94,8 @@ export default function PopularProduct() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productNameeeee")}</p>
+                      <p  className="text-center ">{t("priceeeee")}</p>
                         
                     </div>
                 </div>
@@ -108,8 +114,8 @@ export default function PopularProduct() {
 
                             </div>
                         </div>
-                        <p className="text-center py-2  m-0">Product Name</p>
-                      <p  className="text-center ">450 LE</p>
+                        <p className="text-center py-2  m-0">{t("productNameeeee")}</p>
+                      <p  className="text-center ">{t("priceeeee")}</p>
                         
                     </div>
                 </div>

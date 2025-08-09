@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import "../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
 import "../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
 import styles from './Navbar.module.css'
@@ -12,204 +12,422 @@ import { useTranslation } from 'react-i18next'
 import i18next from 'i18next'
 export default function Navbar() {
 
-  const { t } = useTranslation();
+  const { t, i18n  } = useTranslation();
 
+
+  const [isNavCollapsed, setIsNavCollapsed] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isRTL, setIsRTL] = useState(false);
+
+  // Check if current language is RTL
+  useEffect(() => {
+    const updateDirection = () => {
+      const currentLang = i18n.language || 'en';
+      const isArabic = currentLang === 'ar';
+      setIsRTL(isArabic);
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+      document.documentElement.lang = currentLang;
+    };
+
+    updateDirection();
+    i18n.on('languageChanged', updateDirection);
+
+    return () => {
+      i18n.off('languageChanged', updateDirection);
+    };
+  }, [i18n]);
+
+  const handleNavCollapse = () => setIsNavCollapsed(!isNavCollapsed);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    console.log('Search query:', searchQuery);
+  };
 
 
   return (
     <>
-         <nav className="navbar  navbar-expand-lg bg-whit maincolorFont  d-flex py-4 ">
-        <div className="container-fluid ">
-          <div className="image mx-5 d-flex justify-content-center align-items-center ">
-            <div className="img pe-2 ">
-              <img src={logo} alt="" className="w-100" />
+            {/* Main Navbar */}
+      <nav className="navbar navbar-expand-lg bg-white maincolorFont py-3 border-bottom">
+        <div className="container-fluid px-3 px-md-5">
+          {/* Brand Section */}
+          <div className="d-flex align-items-center flex-shrink-0">
+            <div className="me-2">
+              <img src={logo} alt="Logo" style={{ width: '40px', height: '40px' }} />
+            </div>
+            <div className="navbar-brand fw-bolder maincolorFont mb-0">
+              <h2 className="fw-bold"> {t("brand")}</h2>
+                            <p className="fw-normal colorGray m-0 p-0 d-none d-sm-block" style={{ fontSize: '12px' }}>
+                {t("YOUR RSLGAN HERE")}
+              </p>
+            </div>
+          </div>
+
+          {/* Desktop Search Bar */}
+          <div className="d-none d-lg-flex flex-grow-1 mx-5">
+            <div className="d-flex w-100" style={{ maxWidth: '900px' }}>
+              <input
+                className="form-control search"
+                type="search"
+                placeholder={t("Search")}
+                aria-label="Search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{ borderRadius: '4px 0 0 4px' }}
+              />
+              <button 
+                className="btn btn-primary search rounded-3"
+                type="button"
+                onClick={handleSearch}
+                style={{ borderRadius: '0 4px 4px 0' }}
+              >
+                {t("Search")}
+              </button>
+            </div>
+          </div>
+
+          {/* Right Icons Section */}
+          <div className="d-flex align-items-center mx-5">
+            {/* Desktop Icons */}
+            <div className="d-none d-md-flex align-items-center">
+              {/* Shopping Cart */}
+              <Link to="myCart" className="text-decoration-none me-2">
+              <button className=" btn btn-outline-secondary">                <AiFillShopping className=" fs-4 text-gray" />
+</button>              </Link>
+
+              {/* Wishlist */}
+              <Link to="myWishlist" className="text-decoration-none me-2">
+              <button className=" btn btn-outline-secondary">                <FaHeart className=" fs-4 text-gray" />
+</button>
+                            </Link>
+
+              {/* Language Dropdown */}
+              <div className="dropdown me-2">
+                <button
+                  className={`btn btn-outline-secondary dropdown-toggle d-flex align-items-center ${isRTL ? 'dropdown-toggle-rtl' : ''}`}
+                  type="button"
+                  id="languageDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <TbWorld className="fs-4" />
+                </button>
+                <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                  <li>
+                    <button 
+                      className="dropdown-item"
+                      onClick={() => i18next.changeLanguage("en")}
+                    >
+                      {t("English")}
+                    </button>
+                  </li>
+                  <li>
+                    <button 
+                      className="dropdown-item"
+                      onClick={() => i18next.changeLanguage("ar")}
+                    >
+                      {t("Arabic")}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Person Dropdown */}
+              <div className="dropdown me-2">
+                <button
+                  className={`btn btn-outline-secondary dropdown-toggle d-flex align-items-center ${isRTL ? 'dropdown-toggle-rtl' : ''}`}
+                  type="button"
+                  id="userDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <IoPerson className="fs-4" />
+                </button>
+                <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li>
+                    <Link to="login" className="dropdown-item">
+                      {t("Login")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="register" className="dropdown-item">
+                      {t("Register")}
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
 
-            <Link className="navbar-brand fw-bolder maincolorFont" href="#">
-              {t("brand")}
-              <p className="fw-normal colorGray ">{t("YOUR RSLGAN HERE")}</p>
-            </Link>
-          </div>
-
-          <form className="d-flex w-50  " role="search">
-            <input
-              className="search form-control  w-75"
-              type="search"
-              placeholder="Search"
-              aria-label="Search"
-            />
-            <button className="search rounded-4" type="submit">
-              {t("search")}
-            </button>
-          </form>
-          <div className="icons  my-3 me-5  d-flex justify-content-between align-align-items-center fs-3">
-            <Link to="myCart">
-                  <i>
-              <AiFillShopping className="me-4" />
-            </i></Link>
-           <Link to="myWishlist" className="me-2  "> <i>
-              <FaHeart />
-            </i></Link>
-          <div className=" mt-3  d-flex justify-content-center align-items-center">
-          {/* Person Icon Dropdown */}
-          <div className="dropdown">
+            {/* Mobile Toggle Button */}
             <button
-              className="btn btn-outline-black dropdown-toggle d-flex align-items-center"
+              className="navbar-toggler border-0 ms-2"
               type="button"
-              id="userDropdown"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
+              onClick={handleNavCollapse}
+              aria-controls="navbarNav"
+              aria-expanded={!isNavCollapsed}
+              aria-label="Toggle navigation"
             >
-              <i className="fs-4 pt-2">  <TbWorld /> </i>
-              
+              <span className="navbar-toggler-icon"></span>
             </button>
-            <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-            <Link onClick={()=>{
-                i18next.changeLanguage("en")
-            }}>  <li className="dropdown-item">{t("English")}</li></Link>
-              <Link onClick={()=>{
-                i18next.changeLanguage("ar")
-              }}> <li className="dropdown-item">{}{t("Arabic")}</li></Link>
-            </ul>
-          </div>
-        </div>
-         
-      <div className=" ">
-        <div className="d-flex   justify-content-center align-items-center">
-          {/* Person Icon Dropdown */}
-          <div className="dropdown">
-            <button
-              className="btn btn-outline-black dropdown-toggle d-flex align-items-center"
-              type="button"
-              id="userDropdown"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
-              <i className="fs-4 ">  <IoPerson /> </i>
-              
-            </button>
-            <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-            <Link to="login">  <li className="dropdown-item">{}{t("Login")}</li></Link>
-              <Link to="register"> <li className="dropdown-item">{t("Register")}</li></Link>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
           </div>
         </div>
       </nav>
 
-      <nav className="navbar navbar-expand-lg nav2 maincolor1 ">
-        <div className="container-fluid">
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavDropdown"
-            aria-controls="navbarNavDropdown"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon" />
-          </button>
-          <div
-            className="collapse navbar-collapse d-flex justify-content-center align-items-center p-2"
-            id="navbarNavDropdown"
-          >
-            <ul className="navbar-nav ">
-              <li className="nav-item px-5">
-                <a className="" href="/" aria-current="page" >
+      {/* Secondary Navigation */}
+      <nav className="navbar navbar-expand-lg nav2 maincolor1 py-2">
+        <div className="container-fluid px-3">
+          {/* Collapsible Navigation */}
+          <div className={`${isNavCollapsed ? 'collapse' : ''} navbar-collapse`} id="navbarNav">
+            
+            {/* Mobile Search (appears when collapsed) */}
+            <div className="d-lg-none mb-3">
+              <div className="d-flex">
+                <input
+                  className="form-control search me-2"
+                  type="search"
+                  placeholder={t("Search")}
+                  aria-label="Search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <button 
+                  className="btn btn-primary search"
+                  type="button"
+                  onClick={handleSearch}
+                >
+                  {t("Search")}
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile Icons (appears when collapsed) */}
+            <div className="d-md-none mb-3">
+              <div className="d-flex justify-content-around align-items-center py-2 border-top border-bottom">
+                <Link to="myCart" className="text-decoration-none">
+                  <AiFillShopping className="fs-3 text-dark" />
+                </Link>
+                <Link to="myWishlist" className="text-decoration-none">
+                  <FaHeart className="fs-4 text-dark" />
+                </Link>
+                
+                {/* Mobile Language Dropdown */}
+                <div className="dropdown">
+                  <button
+                    className="btn btn-link text-dark p-0"
+                    type="button"
+                    id="mobileLangDropdown"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <TbWorld className="fs-3" />
+                  </button>
+                  <ul className="dropdown-menu" aria-labelledby="mobileLangDropdown">
+                    <li>
+                      <button 
+                        className="dropdown-item"
+                        onClick={() => i18next.changeLanguage("en")}
+                      >
+                        {t("English")}
+                      </button>
+                    </li>
+                    <li>
+                      <button 
+                        className="dropdown-item"
+                        onClick={() => i18next.changeLanguage("ar")}
+                      >
+                        {t("Arabic")}
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Mobile Person Dropdown */}
+                <div className="dropdown">
+                  <button
+                    className="btn btn-link text-dark p-0"
+                    type="button"
+                    id="mobileUserDropdown"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <IoPerson className="fs-3" />
+                  </button>
+                  <ul className="dropdown-menu" aria-labelledby="mobileUserDropdown">
+                    <li>
+                      <Link to="login" className="dropdown-item">
+                        {t("Login")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="register" className="dropdown-item">
+                        {t("Register")}
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Navigation Links */}
+            <ul className="navbar-nav w-100 d-lg-flex justify-content-center">
+              <li className="nav-item px-2 px-lg-4">
+                <Link 
+                  className="nav-link text-decoration-none" 
+                  to="/"
+                  onClick={() => setIsNavCollapsed(true)}
+                >
                   {t("Home")}
-                </a>
+                </Link>
               </li>
-              
-              <li className="nav-item dropdown px-4 ">
-                <a
-                  className="nav-a dropdown-toggle"
-                  href="#"
+
+              <li className="nav-item dropdown px-2 px-lg-4">
+                <Link
+                  className={`nav-link dropdown-toggle text-decoration-none ${isRTL ? 'dropdown-toggle-rtl' : ''}`}
+                  to="category"
                   role="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
                   {t("Categories")}
-                </a>
-                <ul className="dropdown-menu ">
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category1")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category2")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category3")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category4")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category5")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category6")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category7")}
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                    </a>
-                  </li>
-                 
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      {t("category8")}
-                    </a>
-                  </li>
+                </Link>
+                <ul className="dropdown-menu">
+                  <li><Link className="dropdown-item" to="#">{t("category1")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category2")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category3")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category4")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category5")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category6")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category7")}</Link></li>
+                  <li><Link className="dropdown-item" to="#">{t("category8")}</Link></li>
                 </ul>
               </li>
-              <li className="nav-item px-4">
-                <a className="" href="/myOrder">
-                  {t("My Orders")}                </a>
+
+              <li className="nav-item px-2 px-lg-4">
+                <Link 
+                  className="nav-link text-decoration-none" 
+                  to="/myOrder"
+                  onClick={() => setIsNavCollapsed(true)}
+                >
+                  {t("My Orders")}
+                </Link>
               </li>
-              <li className="nav-item px-4">
-                <a className="" href="/offers">
+
+              <li className="nav-item px-2 px-lg-4">
+                <Link 
+                  className="nav-link text-decoration-none" 
+                  to="/offers"
+                  onClick={() => setIsNavCollapsed(true)}
+                >
                   {t("Offers")}
-                </a>
+                </Link>
               </li>
-              <li className="nav-item px-4">
-                <a className="" href="/offers">
+
+              <li className="nav-item px-2 px-lg-4">
+                <Link 
+                  className="nav-link text-decoration-none" 
+                  to="#"
+                  onClick={() => setIsNavCollapsed(true)}
+                >
                   {t("Store Orders")}
-                </a>
+                </Link>
               </li>
-              <li className="nav-item px-4">
-                <a className="" href="/aboutUs">
+
+              <li className="nav-item px-2 px-lg-4">
+                <Link 
+                  className="nav-link text-decoration-none" 
+                  to="/aboutUs"
+                  onClick={() => setIsNavCollapsed(true)}
+                >
                   {t("About Us")}
-                </a>
+                </Link>
               </li>
-              <li className="nav-item px-4">
-                <a className="" href="/contactUs">
+
+              <li className="nav-item px-2 px-lg-4">
+                <Link 
+                  className="nav-link text-decoration-none" 
+                  to="/contactUs"
+                  onClick={() => setIsNavCollapsed(true)}
+                >
                   {t("Contact Us")}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
         </div>
       </nav>
+
+      {/* Custom Responsive Styles */}
+      <style jsx>{`
+        .navbar {
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link:hover {
+          color: #0056b3 !important;
+        }
+        
+        .dropdown-toggle::after {
+          margin-left: 0.5em;
+        }
+        
+        @media (max-width: 991.98px) {
+          .navbar-collapse {
+            margin-top: 1rem;
+          }
+          
+          .nav-item {
+            padding: 0.5rem 0 !important;
+            border-bottom: 1px solid #eee;
+          }
+          
+          .nav-item:last-child {
+            border-bottom: none;
+          }
+          
+          .dropdown-menu {
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            margin-top: 0 !important;
+            background-color: #f8f9fa !important;
+            border: none !important;
+            box-shadow: none !important;
+          }
+        }
+        
+        @media (max-width: 767.98px) {
+          .navbar-brand {
+            font-size: 1.1rem !important;
+          }
+          
+          .fs-3 {
+            font-size: 1.5rem !important;
+          }
+          
+          .fs-4 {
+            font-size: 1.25rem !important;
+          }
+        }
+        
+        @media (max-width: 575.98px) {
+          .container-fluid {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+          }
+          
+          .navbar-brand {
+            font-size: 1rem !important;
+          }
+        }
+        
+        .btn-link:focus {
+          box-shadow: none;
+        }
+        
+        .navbar-toggler:focus {
+          box-shadow: none;
+        }
+      `}</style>
       
     </>
   )

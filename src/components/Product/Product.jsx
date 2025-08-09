@@ -5,9 +5,13 @@ import { IoHeartSharp } from 'react-icons/io5'
 import { IoIosStar } from 'react-icons/io'
 import { FaArrowRight, FaCaretUp, FaSortDown } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 
 export default function Product() {
+
+                      const { t } = useTranslation();
+  
 
   const [quantity, setQuantity] = useState(1);
 
@@ -43,7 +47,7 @@ export default function Product() {
 
 
     // This will come from server - fake value for now
-  const serverRating = 4.5;
+  const serverRating = 3.5;
   const totalReviews = 127;
 
   // Function to render stars based on rating
@@ -143,14 +147,11 @@ export default function Product() {
        {/* Product Details */}
       <div className="col-lg-6">
         <div className="d-flex justify-content-between align-items-center mb-2">
-          <span className="product-type">Product type</span>
+          <span className="product-type">{t("productType")}</span>
           <i className="bi bi-heart wishlist-icon" />
         </div>
-        <h1 className="product-title">Product Name</h1>
-        <p className="product-description">
-Lorem ipsum dolor sit amet consectetur.
-Iaculis tortor magna aliquam penatibus et posuere tellus nulla duis.
-Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.         </p>
+        <h1 className="product-title">{t("productNameeeeee")}</h1>
+        <p className="product-description">{t("descriptionnn")}</p>
   <div className="d-flex align-items-center mb-3">
         <div className="me-3">
           {renderStars(serverRating)}
@@ -162,30 +163,30 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
       </div>
         <div className="price-info">
           <span className="me-2">EGP</span>
-          <span className="original-price">500</span>
-          <span>Buying</span>
+          <span className="original-price">{t("originalPrice")}</span>
+          <span>{t("buying")}</span>
         </div>
-        <div className="current-price">450 LE</div>
+        <div className="current-price">{t("priceeeeee")}</div>
          {/* Size and Color Selectors */}
         <div className="row mb-4">
           <div className="col-6">
-            <label className="form-label fw-medium">Size</label>
+            <label className="form-label fw-medium">{t("size")}</label>
             <select className="form-select">
-              <option selected>XS</option>
-              <option value="S">S</option>
-              <option value="M">M</option>
-              <option value="XL">XL</option>
-              <option value="XXL">XXL</option>
+              <option selected>{t("xs")}</option>
+              <option value="S">{t("s")}</option>
+              <option value="M">{t("m")}</option>
+              <option value="XL">{t("xl")}</option>
+              <option value="XXL">{t("xxl")}</option>
             </select>
           </div>
           <div className="col-6">
-            <label className="form-label fw-medium">Color</label>
+            <label className="form-label fw-medium">{t("color")}</label>
             <select className="form-select">
-                            <option selected>Color1</option>
-              <option selected>Color2</option>
-              <option value="red">Color3</option>
-              <option value="blue">Color4</option>
-              <option value="black">Color5</option>
+                            <option selected>{t("color")}1</option>
+              <option selected>{t("color")}2</option>
+              <option value="red">{t("color")}3</option>
+              <option value="blue">{t("color")}4</option>
+              <option value="black">{t("color")}5</option>
             </select>
           </div>
         </div>
@@ -259,7 +260,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
             letterSpacing: '0.5px'
           }}
         >
-          ADD TO CART
+          {t("addToCartt")}
         </button>
       </div>
       </div>
@@ -270,17 +271,17 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
       <ul className="nav nav-tabs" id="productTabs" role="tablist">
         <li className="nav-item" role="presentation">
           <button className="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">
-            Description
+            {t("descriptionTab")}
           </button>
         </li>
         <li className="nav-item" role="presentation">
           <button className="nav-link" id="size-guides-tab" data-bs-toggle="tab" data-bs-target="#size-guides" type="button" role="tab">
-            Size Guides
+            {t("sizeGuidesTab")}
           </button>
         </li>
         <li className="nav-item" role="presentation">
           <button className="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
-            Reviews
+            {t("reviewsTab")}
           </button>
         </li>
       </ul>
@@ -290,10 +291,10 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
           <div className="tab-content-area">
             <div className="row">
               <div className="col-md-6">
-                <div className="mb-2"><strong>Color:</strong></div>
-                <div className="mb-2"><strong>Details:</strong></div>
-                <div className="mb-2"><strong>Size:</strong></div>
-                <div className="mb-2"><strong>Material:</strong></div>
+                <div className="mb-2"><strong>{t("colorLabel")}</strong></div>
+                <div className="mb-2"><strong>{t("detailsLabel")}</strong></div>
+                <div className="mb-2"><strong>{t("sizeLabel")}</strong></div>
+                <div className="mb-2"><strong>{t("materialLabel")}</strong></div>
               </div>
               <div className="col-md-6">
                 <div className="tab-image-placeholder">
@@ -323,7 +324,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      Size
+                      {t("sizee")}
                     </th>
                     <th 
                       scope="col" 
@@ -334,7 +335,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      S
+                      {t("s")}
                     </th>
                     <th 
                       scope="col" 
@@ -345,7 +346,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      M
+                      {t("m")}
                     </th>
                     <th 
                       scope="col" 
@@ -356,7 +357,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      L
+                      {t("l")}
                     </th>
                     <th 
                       scope="col" 
@@ -367,7 +368,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      XL
+                      {t("xl")}
                     </th>
                     <th 
                       scope="col" 
@@ -378,7 +379,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      XXL
+                      {t("xxl")}
                     </th>
                   </tr>
                 </thead>
@@ -392,7 +393,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      Length
+                      {t("length")}
                     </td>
                     <td 
                       className="text-center p-3"
@@ -454,7 +455,7 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
                         fontSize: '14px'
                       }}
                     >
-                      Width
+                      {t("width")}
                     </td>
                     <td 
                       className="text-center p-3"
@@ -550,9 +551,9 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
    {/* Related Products */} 
     <div className="related-products my-5 text-center ">
       <div className="section-header">
-        <h2 className="section-title">Related Products</h2>
+        <h2 className="section-title">{t("relatedProducts")}</h2>
         <Link to="relatedProduct" className="more-link">
-          More <i className="mx-2"><FaArrowRight /></i> <i className="bi bi-arrow-right ms-1"></i>
+          {t("moreee")} <i className="mx-2"><FaArrowRight /></i> <i className="bi bi-arrow-right ms-1"></i>
         </Link>
       </div>
       <div className="row g-3 d-flex justify-content-center align-items-center">
@@ -563,8 +564,8 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
               <i className="bi bi-heart wishlist-icon" />
             </div>
             <div className="product-card-body">
-              <h6 className="product-card-title">Product Name</h6>
-              <p className="product-card-price">450 LE</p>
+              <h6 className="product-card-title">{t("productNameeeee")}</h6>
+              <p className="product-card-price">{t("priceeeee")}</p>
             </div>
           </div>
         </div>
@@ -575,8 +576,8 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
               <i className="bi bi-heart wishlist-icon" />
             </div>
             <div className="product-card-body">
-              <h6 className="product-card-title">Product Name</h6>
-              <p className="product-card-price">450 LE</p>
+              <h6 className="product-card-title">{t("productNameeeee")}</h6>
+              <p className="product-card-price">{t("priceeeee")}</p>
             </div>
           </div>
         </div>
@@ -587,8 +588,8 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
               <i className="bi bi-heart wishlist-icon" />
             </div>
             <div className="product-card-body">
-              <h6 className="product-card-title">Product Name</h6>
-              <p className="product-card-price">450 LE</p>
+              <h6 className="product-card-title">{t("productNameeeee")}</h6>
+              <p className="product-card-price">{t("priceeeee")}</p>
             </div>
           </div>
         </div>
@@ -599,8 +600,8 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
               <i className="bi bi-heart wishlist-icon" />
             </div>
             <div className="product-card-body">
-              <h6 className="product-card-title">Product Name</h6>
-              <p className="product-card-price">450 LE</p>
+              <h6 className="product-card-title">{t("productNameeeee")}</h6>
+              <p className="product-card-price">{t("priceeeee")}</p>
             </div>
           </div>
         </div>
@@ -611,8 +612,8 @@ Imperdiet morbi nibh a mi est. Id amet ac pellentesque amet ac vel semper.      
               <i className="bi bi-heart wishlist-icon" />
             </div>
             <div className="product-card-body">
-              <h6 className="product-card-title">Product Name</h6>
-              <p className="product-card-price">450 LE</p>
+              <h6 className="product-card-title">{t("productNameeeee")}</h6>
+              <p className="product-card-price">{t("priceeeee")}</p>
             </div>
           </div>
         </div>
