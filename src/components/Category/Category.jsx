@@ -1,14 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import styles from './Category.module.css'
 import victorsvg from "./../../assets/Vector.svg"
 import frame from "./../../assets/Frame 1000004228.png"
 import { AiFillShopping } from 'react-icons/ai'
 import { FaHeart } from 'react-icons/fa'
 import { useTranslation } from 'react-i18next'
+import axios from 'axios'
 
 
 export default function Category() {
+
       const { t } = useTranslation();
+
+
+      async function getAllCategory() {
+        return await axios.get("/api/Categories/GetAllCategories").then((res) => {
+          console.log(res);
+        }).catch((err) => {
+          console.log(err);
+        })
+        
+      }
+
+      useEffect(() => {
+        getAllCategory()
+      }, [])
+      
     
   return (
     <>

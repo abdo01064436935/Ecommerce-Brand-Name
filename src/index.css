@@ -620,11 +620,20 @@ img{
               min-height: 50vh;
             }
           }
+
+          .imglo{
+            background-position: center;
+            background-size: cover;
+          }
         
 
 
                     /* Login */
 
+                    button:disabled {
+                      background-color: #888 !important;
+                      cursor: not-allowed !important;
+                    }
 
 
 

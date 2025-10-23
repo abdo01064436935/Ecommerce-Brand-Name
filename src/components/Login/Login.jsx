@@ -1,25 +1,85 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import styles from './Login.module.css'
-import { Link } from 'react-router-dom'
 import frame from "./../../assets/Frame 1000004228.png"
 import { useTranslation } from 'react-i18next';
+import { Link, useNavigate } from 'react-router-dom'
+import { t } from 'i18next'
+import { useFormik } from 'formik'
+import axios from 'axios'
+import { TokenContext } from '../../../Context/TokenContext';
 
 
 export default function Login() {
+
+  let {token, setToken} = useContext(TokenContext);
 
     const { t } = useTranslation();
 
 
 
-      const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+ const [useMessage, setuseMessage] = useState(null)
+   const [errorMessage, setErrorMessage] = useState(null)
+   const [isLoading, setIsLoading] = useState(false)
+   const navigate = useNavigate();
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Login attempt:', { email, password, rememberMe });
-  };
+     function validate(values) {
+        const errors = {};
+        if(!values.email){
+            errors.email = "Email Required";
+        }else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.email)) {
+     errors.email = 'Invalid email address';
+   }if(!values.password){
+            errors.password = "Password Required";
+   }else if (!/^[A-Z][a-z0-9]{3,8}$/i.test(values.password)) {
+     errors.password = 'Invalid password';
+        
+       }
+
+
+     return errors;
+      }
+      
+
+        const formik = useFormik({
+            initialValues: {
+              email: '',
+              password: '',
+            },
+            validate,
+            onSubmit: (values) => {
+              loginForm(values);
+            },
+          });
+
+            async function loginForm(values) {
+    setIsLoading(true);
+      return await axios.post("/api/Auth/login", values ,{
+        headers: {
+          "Content-Type": "application/json",
+        }
+      }).then((res) => {
+        console.log(res.data.data.token);
+        localStorage.setItem("userToken", res.data.data.token);
+        setToken(res.data.data.token);
+        setuseMessage(res.data);
+        
+        setIsLoading(false);
+        navigate("/" , {
+         state: {
+           token: res.data.data.token
+         }
+        });
+        
+        
+      }).catch((err) => {
+        console.log(err);
+        setErrorMessage(err.response.data.message);
+        setIsLoading(false);
+      })
+      
+    }
   
 
 
@@ -41,6 +101,13 @@ export default function Login() {
               <h2 className="fw-bold mb-2">{t("titleee")}</h2>
               <p className="text-muted">{t("subtitleeee")}</p>
             </div>
+            {useMessage ? <div className="alert alert-success" role="alert">
+                {useMessage}
+  
+</div> : null}
+{errorMessage ?<div className="alert alert-danger" role="alert">
+  {errorMessage}
+</div> : null}
 
             <div>
               {/* Email Input */}
@@ -52,14 +119,19 @@ export default function Login() {
                   type="email"
                   className="form-control form-control-lg border-0 border-bottom border-2"
                   id="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+
+                  value={formik.values.email}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                   style={{ 
                     backgroundColor: 'transparent',
                     borderRadius: '0',
                     boxShadow: 'none'
                   }}
                 />
+                { formik.touched.email && formik.errors.email ?  <div className="alert alert-danger" role="alert">
+  {formik.errors.email }
+</div> : null}
               </div>
 
               {/* Password Input */}
@@ -72,8 +144,9 @@ export default function Login() {
                     type={showPassword ? "text" : "password"}
                     className="form-control form-control-lg border-0 border-bottom border-2"
                     id="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={formik.values.password}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
                     style={{ 
                       backgroundColor: 'transparent',
                       borderRadius: '0',
@@ -89,6 +162,9 @@ export default function Login() {
                     {showPassword ? '👁️' : '👁️‍🗨️'}
                   </button>
                 </div>
+                {formik.touched.password && formik.errors.password ?  <div className="alert alert-danger" role="alert">
+  {formik.errors.password}
+</div> : null}
               </div>
 
               {/* Remember Me and Forgot Password */}
@@ -113,13 +189,24 @@ export default function Login() {
               </div>
 
               {/* Login Button */}
-              <button
-                onClick={handleSubmit}
+              {isLoading ?   <button
+              type='submit'
+                onClick={formik.handleSubmit}
+                className="btn btn-dark btn-lg w-100 mb-4"
+                style={{ borderRadius: '25px' }}
+              >
+                <i className="fa fa-spinner fa-spin"></i>
+              </button> : <button
+              type='submit'
+              disabled={!(formik.isValid) && (formik.dirty)}
+                onClick={formik.handleSubmit}
                 className="btn btn-dark btn-lg w-100 mb-4"
                 style={{ borderRadius: '25px' }}
               >
                 {t("loginButton")}
-              </button>
+              </button>}
+              
+              
 
               {/* Register Link */}
                <div className="orand colorGray  d-flex justify-content-center align-items-center">

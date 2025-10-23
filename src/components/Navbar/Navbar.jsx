@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import "../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
 import "../../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
 import styles from './Navbar.module.css'
@@ -7,10 +7,24 @@ import { FaHeart } from 'react-icons/fa'
 import { TbWorld } from 'react-icons/tb'
 import { IoPerson } from 'react-icons/io5'
 import logo from "./../../assets/Vector.jpg"
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import i18next from 'i18next'
+import { TokenContext } from '../../../Context/TokenContext.jsx'
 export default function Navbar() {
+  let navigate = useNavigate();
+
+
+   let {token, setToken} = useContext(TokenContext);
+   console.log(token);
+
+
+   function logout(){
+      localStorage.removeItem("userToken");
+      setToken(null);
+      navigate("/login");
+   }
+   
 
   const { t, i18n  } = useTranslation();
 
@@ -65,7 +79,7 @@ export default function Navbar() {
 
           {/* Desktop Search Bar */}
           <div className="d-none d-lg-flex flex-grow-1 mx-5">
-            <div className="d-flex w-100" style={{ maxWidth: '900px' }}>
+            <div className={token ? "d-flex w-100" : "d-none"} style={{ maxWidth: '900px' }}>
               <input
                 className="form-control search"
                 type="search"
@@ -91,12 +105,12 @@ export default function Navbar() {
             {/* Desktop Icons */}
             <div className="d-none d-md-flex align-items-center">
               {/* Shopping Cart */}
-              <Link to="myCart" className="text-decoration-none me-2">
+              <Link to="myCart" className={token ? "text-decoration-none me-2" : "d-none"}>
               <button className=" btn btn-outline-secondary">                <AiFillShopping className=" fs-4 text-gray" />
 </button>              </Link>
 
               {/* Wishlist */}
-              <Link to="myWishlist" className="text-decoration-none me-2">
+              <Link to="myWishlist" className={token ? "text-decoration-none me-2" : "d-none"}>
               <button className=" btn btn-outline-secondary">                <FaHeart className=" fs-4 text-gray" />
 </button>
                             </Link>
@@ -143,7 +157,20 @@ export default function Navbar() {
                 >
                   <IoPerson className="fs-4" />
                 </button>
-                <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+               {token ? <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                  <li>
+                    <Link to="personalData"  className="dropdown-item">
+                      {t("Personal data")}
+                    </Link>
+                  </li>
+                  <li>
+                    
+                    <a href="#" onClick={()=>logout()}  className="dropdown-item">
+                      
+                      {t("Logout")}
+                    </a>
+                  </li>
+                </ul> :  <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                   <li>
                     <Link to="login" className="dropdown-item">
                       {t("Login")}
@@ -154,7 +181,7 @@ export default function Navbar() {
                       {t("Register")}
                     </Link>
                   </li>
-                </ul>
+                </ul> }
               </div>
             </div>
 
@@ -174,7 +201,7 @@ export default function Navbar() {
       </nav>
 
       {/* Secondary Navigation */}
-      <nav className="navbar navbar-expand-lg nav2 maincolor1 py-2">
+    {token ?   <nav className="navbar navbar-expand-lg nav2 maincolor1 py-2">
         <div className="container-fluid px-3">
           {/* Collapsible Navigation */}
           <div className={`${isNavCollapsed ? 'collapse' : ''} navbar-collapse`} id="navbarNav">
@@ -252,7 +279,8 @@ export default function Navbar() {
                   >
                     <IoPerson className="fs-3" />
                   </button>
-                  <ul className="dropdown-menu" aria-labelledby="mobileUserDropdown">
+
+                  {token ? <ul className="dropdown-menu" aria-labelledby="mobileUserDropdown">
                     <li>
                       <Link to="login" className="dropdown-item">
                         {t("Login")}
@@ -263,13 +291,29 @@ export default function Navbar() {
                         {t("Register")}
                       </Link>
                     </li>
-                  </ul>
+                  </ul> : <ul className="dropdown-menu" aria-labelledby="mobileUserDropdown">
+                    <li>
+                      <Link to="personalData" className="dropdown-item">
+                        {t("personal data")}
+                      </Link>
+                    </li>
+                    <li>
+                      <a onClick={() =>logout()} href="#"  className="dropdown-item">
+                        {t("Logout")}
+                      </a>
+                    </li>
+                  </ul>}
+                 
+
+
+
+                  
                 </div>
               </div>
             </div>
 
             {/* Navigation Links */}
-            <ul className="navbar-nav w-100 d-lg-flex justify-content-center">
+            {token ? <ul className="navbar-nav w-100 d-lg-flex justify-content-center">
               <li className="nav-item px-2 px-lg-4">
                 <Link 
                   className="nav-link text-decoration-none" 
@@ -351,13 +395,13 @@ export default function Navbar() {
                   {t("Contact Us")}
                 </Link>
               </li>
-            </ul>
+            </ul> : null}
           </div>
         </div>
-      </nav>
+      </nav> : null }
 
       {/* Custom Responsive Styles */}
-      <style jsx>{`
+      <style jsX>{`
         .navbar {
           box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }

@@ -26,6 +26,11 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import HttpApi from "i18next-http-backend";
 import { useEffect, useState } from "react";
 import cookies from "js-cookie";
+import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
+import PersonalData from "./components/PersonalData/PersonalData";
+import ProtectedRoutes from "./components/ProtectedRoutes/ProtectedRoutes";
+import VerificationCode from "./components/VerificationCode/VerificationCode";
+import NewPassword from "./components/NewPassword/NewPassword";
 
 i18n
   .use(initReactI18next)
@@ -93,22 +98,26 @@ function App() {
       path: "",
       element: <Layout />,
       children: [
-        { index: true, element: <Home /> },
-        { path: "offers", element: <Offers /> },
-        { path: "category", element: <Category /> },
-        { path: "product", element: <Product /> },
-        { path: "popularProduct", element: <PopularProduct /> },
+        { index: true, element: <ProtectedRoutes><Home /></ProtectedRoutes>  },
+        { path: "offers", element: <ProtectedRoutes><Offers /></ProtectedRoutes>  },
+        { path: "category", element: <ProtectedRoutes><Category /></ProtectedRoutes>  },
+        { path: "product", element: <ProtectedRoutes><Product /></ProtectedRoutes>  },
+        { path: "popularProduct", element: <ProtectedRoutes><PopularProduct /></ProtectedRoutes>  },
         { path: "login", element: <Login /> },
         { path: "login/register", element: <Register /> },
         { path: "register", element: <Register /> },
-        { path: "contactUs", element: <ContactUs /> },
-        { path: "myOrder", element: <MyOrdar /> },
-        { path: "aboutUs", element: <AboutUs /> },
-        { path: "myCart", element: <MyCart /> },
-        { path: "myWishlist", element: <MyWishlist /> },
-        { path: "myCart/orderConfirmation", element: <OrderConfirmation /> },
-        { path: "product/relatedProduct", element: <RelatedProduct /> },
-        { path: "login/forgetPassword", element: <ForgetPassword /> },
+        { path: "contactUs", element: <ProtectedRoutes><ContactUs /></ProtectedRoutes> },
+        { path: "myOrder", element: <ProtectedRoutes><MyOrdar /></ProtectedRoutes>},
+        { path: "aboutUs", element: <ProtectedRoutes><AboutUs /></ProtectedRoutes>  },
+        { path: "myCart", element: <ProtectedRoutes><MyCart /></ProtectedRoutes> },
+        { path: "myWishlist", element: <ProtectedRoutes><MyWishlist /></ProtectedRoutes>  },
+        { path: "personalData", element: <ProtectedRoutes><PersonalData /></ProtectedRoutes> },
+        { path: "confirmEmail", element: <ConfirmEmail />},
+        { path: "newPassword", element: <NewPassword />},
+        { path: "verificationCode", element: <VerificationCode />},
+        { path: "myCart/orderConfirmation", element: <ProtectedRoutes><OrderConfirmation /></ProtectedRoutes>  },
+        { path: "product/relatedProduct", element: <ProtectedRoutes><RelatedProduct /></ProtectedRoutes>  },
+        { path: "login/forgetPassword", element: <ForgetPassword />  },
 
         { path: "*", element: <NotFound /> },
       ],

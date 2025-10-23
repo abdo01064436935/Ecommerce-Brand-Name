@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./Home.module.css";
 import BrowseByCat from "../browseByCat/browseByCat";
 import ImageSlider from "../imageSlider/imageSlider";
@@ -6,10 +6,20 @@ import PopProductAndOffers from "../PopProductAndOffers/PopProductAndOffers";
 import PersonalData from "../PersonalData/PersonalData";
 import OrderConfirmation from "../OrderConfirmation/OrderConfirmation";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { TokenContext } from '../../../Context/TokenContext.jsx'
+import { useContext } from "react";
 
 export default function Home() {
   const { t } = useTranslation();
+  let navigate = useNavigate();
+
+
+        let {token, setToken} = useContext(TokenContext);
+   console.log(token);
+      
+
 
   const [categorySlide, setCategorySlide] = useState(0);
 
@@ -47,6 +57,176 @@ export default function Home() {
       prev === 0 ? Math.ceil(categories.length / 5) - 1 : prev - 1
     );
   };
+
+
+ async function refresh(token) {
+  if (!token) {
+    console.error("No refresh token available");
+    return null;
+  }
+   
+  try {
+    const response = await axios.post(
+      "/api/Auth/refresh-token", 
+      { refreshToken: token }, 
+      { 
+        headers: { 
+          "Content-Type": "application/json" 
+        } 
+      }
+    );
+    
+    console.log('Refresh response:', response.data);
+    
+    // تحقق من وجود التوكن الجديد
+    if (response.data.token || response.data.accessToken) {
+      const newToken = response.data.token || response.data.accessToken;
+      setToken(newToken);
+      localStorage.setItem('userToken', newToken);
+      return newToken;
+    }
+    
+    return null;
+    
+  } catch (err) {
+    console.error('Refresh token error:', err.response?.data || err.message);
+    
+    if (err.response?.status === 401) {
+      // التوكن غير صالح - قم بتسجيل خروج المستخدم
+      localStorage.removeItem('userToken');
+      localStorage.removeItem('refreshToken'); // إزالة refresh token أيضاً
+navigate("/login");
+    }
+    
+    return null;
+  }
+}
+
+// دالة التحقق من صحة التوكن المُصححة
+async function validateToken() {
+  try {
+    const token = localStorage.getItem('userToken');
+   
+    if (!token) {
+      console.log('No token found');
+      return null;
+    }
+    
+    const response = await axios.get("/api/Auth/validate-token", {
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      }
+    });
+   
+    console.log('Token is valid:', response.data);
+    return response.data;
+   
+  } catch (error) {
+    console.error('Token validation failed:', error.response?.data || error.message);
+   
+    if (error.response?.status === 401) {
+      // التوكن غير صالح - جرب تحديث التوكن
+      const refreshToken = localStorage.getItem('refreshToken');
+      
+      if (refreshToken) {
+        const newToken = await refresh(refreshToken);
+        if (newToken) {
+          // إعادة المحاولة بالتوكن الجديد
+          return await validateToken();
+        }
+      }
+      
+      // إذا فشل التحديث أيضاً
+      localStorage.removeItem('userToken');
+      localStorage.removeItem('refreshToken');
+      navigate("/login");
+    }
+   
+    return null;
+  }
+}
+
+// استخدام الدوال داخل الكومبوننت
+function AuthComponent() {
+  const [token, setToken] = useState(null);
+  
+  useEffect(() => {
+    // تحقق من وجود توكن عند تحميل الكومبوننت
+    const storedToken = localStorage.getItem('userToken');
+    if (storedToken) {
+      setToken(storedToken);
+      validateToken(); // تحقق من صحة التوكن المحفوظ
+    }
+  }, []);
+  
+  useEffect(() => {
+    if (token) {
+      // يمكنك إضافة منطق إضافي هنا حسب الحاجة
+      console.log('Token updated:', token);
+    }
+  }, [token]);
+  
+  // باقي منطق الكومبوننت...
+}
+
+// دالة مساعدة للتعامل مع الطلبات التي تحتاج مصادقة
+async function authenticatedRequest(url, options = {}) {
+  let token = localStorage.getItem('userToken');
+  
+  if (!token) {
+    throw new Error('No authentication token found');
+  }
+  
+  try {
+    // جرب الطلب بالتوكن الحالي
+    const response = await axios({
+      url,
+      ...options,
+      headers: {
+        ...options.headers,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    });
+    
+    return response;
+    
+  } catch (error) {
+    // إذا كان الخطأ 401، جرب تحديث التوكن
+    if (error.response?.status === 401) {
+      const refreshToken = localStorage.getItem('refreshToken');
+      
+      if (refreshToken) {
+        const newToken = await refresh(refreshToken);
+        
+        if (newToken) {
+          // أعد المحاولة بالتوكن الجديد
+          return await axios({
+            url,
+            ...options,
+            headers: {
+              ...options.headers,
+              'Authorization': `Bearer ${newToken}`,
+              'Content-Type': 'application/json'
+            }
+          });
+        }
+      }
+      
+      // إذا فشل التحديث، أعد توجيه للتسجيل
+      localStorage.clear();
+    navigate('/login');    }
+    
+    throw error;
+  }
+}
+
+  
+    
+
+
+  
 
   return (
     <>
